@@ -1,4 +1,4 @@
-import sys, os, subprocess, signal
+import sys, os, subprocess, signal, platform
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -18,9 +18,22 @@ class Centrum(Adw.Application):
         GLib.set_application_name("ArctineOS Centrum")
 
         self.builder = Gtk.Builder(self)
-        self.builder.add_from_file("blp/window.ui")
-
+        self.builder.add_from_file("src/interface/window.ui")
         
+        # Values from the system
+        os_info = platform.freedesktop_os_release()
+        about_os_name = os_info.get("NAME", "Unknown OS")
+        about_os_version = os_info.get("VERSION_ID", "")
+        about_os_version_proper = f"<span size='xx-large'><b>{about_os_version}</b></span>"
+        
+        # Labels
+        about_os_name_label = self.builder.get_object("about_os_name")
+        about_os_version_label = self.builder.get_object("about_os_version")
+        
+        # Set labels
+        about_os_name_label.set_text(about_os_name)
+        about_os_version_label.set_markup(about_os_version_proper)
+
         
     def do_activate(self):
         window = self.builder.get_object("main_window")

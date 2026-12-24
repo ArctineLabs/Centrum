@@ -11,6 +11,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
     <property name="height-request">200</property>
     <property name="default-width">640</property>
     <property name="default-height">480</property>
+    <property name="title" translatable="yes">ArctineOS Centrum</property>
     <child>
       <object class="AdwBreakpoint">
         <condition>max-width: 400sp</condition>
@@ -58,10 +59,10 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                       <object class="AdwViewStackPage">
                         <property name="name">overview</property>
                         <property name="title" translatable="yes">Overview</property>
-                        <property name="icon-name">star-on</property>
+                        <property name="icon-name">starred-symbolic</property>
                         <property name="child">
                           <object class="AdwStatusPage">
-                            <property name="title" translatable="yes">Overview</property>
+                            <property name="title" translatable="yes">WIP</property>
                           </object>
                         </property>
                       </object>
@@ -70,10 +71,10 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                       <object class="AdwViewStackPage">
                         <property name="name">updates</property>
                         <property name="title" translatable="yes">Updates</property>
-                        <property name="icon-name">gtk-refresh</property>
+                        <property name="icon-name">software-update-available-symbolic</property>
                         <property name="child">
                           <object class="AdwStatusPage">
-                            <property name="title" translatable="yes">Updates</property>
+                            <property name="title" translatable="yes">WIP</property>
                           </object>
                         </property>
                       </object>
@@ -82,7 +83,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                       <object class="AdwViewStackPage">
                         <property name="name">settings</property>
                         <property name="title" translatable="yes">Settings</property>
-                        <property name="icon-name">gtk-properties</property>
+                        <property name="icon-name">gtk-properties-symbolic</property>
                         <property name="child">
                           <object class="AdwStatusPage">
                             <property name="title" translatable="yes">Settings</property>
@@ -94,11 +95,85 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                       <object class="AdwViewStackPage">
                         <property name="name">page-tools</property>
                         <property name="title" translatable="yes">Tools</property>
-                        <property name="icon-name">tools</property>
+                        <property name="icon-name">tools-symbolic</property>
                         <property name="starts-section">true</property>
                         <property name="child">
                           <object class="AdwStatusPage">
                             <property name="title" translatable="yes">Tools</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwViewStackPage">
+                        <property name="name">page-about</property>
+                        <property name="title" translatable="yes">About</property>
+                        <property name="icon-name">help-info-symbolic</property>
+                        <property name="child">
+                          <object class="AdwStatusPage">
+                            <property name="title" translatable="yes">About</property>
+                            <child>
+                              <object class="GtkGrid">
+                                <property name="row-spacing">12</property>
+                                <property name="column-spacing">6</property>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">1</property>
+                                    <property name="spacing">12</property>
+                                    <child>
+                                      <object class="GtkLabel" id="about_os_name">
+                                        <property name="halign">1</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="margin-top">12</property>
+                                        <property name="label" translatable="yes">ArctineOS</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel" id="about_os_version">
+                                        <property name="halign">1</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="margin-bottom">12</property>
+                                        <property name="use-markup">true</property>
+                                        <property name="label">&lt;span size='xx-large'&gt;&lt;b&gt;26.12&lt;/b&gt;&lt;/span&gt;</property>
+                                      </object>
+                                    </child>
+                                    <style>
+                                      <class name="card"/>
+                                    </style>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">1</property>
+                                    <property name="spacing">12</property>
+                                    <child>
+                                      <object class="GtkLabel" id="about_session_name">
+                                        <property name="halign">1</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="margin-top">12</property>
+                                        <property name="label" translatable="yes">GNOME Version</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel" id="about_session_version">
+                                        <property name="halign">1</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="margin-bottom">12</property>
+                                        <property name="use-markup">true</property>
+                                        <property name="label">&lt;span size='xx-large'&gt;&lt;b&gt;51&lt;/b&gt;&lt;/span&gt;</property>
+                                      </object>
+                                    </child>
+                                    <style>
+                                      <class name="card"/>
+                                    </style>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
                           </object>
                         </property>
                       </object>

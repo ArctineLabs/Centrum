@@ -50,27 +50,27 @@ Adw.ApplicationWindow main_window {
           Adw.ViewStackPage {
             name: "overview";
             title: _("Overview");
-            icon-name: "star-on";
+            icon-name: "starred-symbolic";
 
             child: Adw.StatusPage {
-              title: _("Overview");
+              title: _("WIP");
             };
           }
 
           Adw.ViewStackPage {
             name: "updates";
             title: _("Updates");
-            icon-name: "gtk-refresh";
+            icon-name: "software-update-available-symbolic";
 
             child: Adw.StatusPage {
-              title: _("Updates");
+              title: _("WIP");
             };
           }
 
           Adw.ViewStackPage {
             name: "settings";
             title: _("Settings");
-            icon-name: "gtk-properties";
+            icon-name: "gtk-properties-symbolic";
 
             child: Adw.StatusPage {
               title: _("Settings");
@@ -81,11 +81,80 @@ Adw.ApplicationWindow main_window {
           Adw.ViewStackPage {
             name: "page-tools";
             title: _("Tools");
-            icon-name: "tools";
+            icon-name: "tools-symbolic";
             starts-section: true;
 
             child: Adw.StatusPage {
               title: _("Tools");
+            };
+          }
+
+          Adw.ViewStackPage {
+            name: "page-about";
+            title: _("About");
+            icon-name: "help-info-symbolic";
+            // starts-section: true;
+
+            child: Adw.StatusPage {
+              title: _("About");
+              Grid {
+                row-spacing: 12;
+                column-spacing: 6;
+
+                Box {
+                  orientation: vertical;
+                  spacing: 12;
+
+                  Label about_os_name {
+                    halign: start;
+                    margin-start: 12;
+                    margin-end: 12;
+                    margin-top: 12;
+                    label: _("ArctineOS");
+                  }
+
+                  Label about_os_version {
+                    halign: start;
+                    margin-start: 12;
+//                    margin-top: 12;
+                    margin-end: 12;
+                    margin-bottom: 12;
+                    use-markup: true;
+                    label: "<span size='xx-large'><b>26.12</b></span>";
+                  }
+
+                  styles [
+                    "card",
+                  ]
+                }
+
+                Box {
+                  orientation: vertical;
+                  spacing: 12;
+
+                  Label about_session_name {
+                    halign: start;
+                    margin-start: 12;
+                    margin-end: 12;
+                    margin-top: 12;
+                    label: _("GNOME Version");
+                  }
+
+                  Label about_session_version {
+                    halign: start;
+                    margin-start: 12;
+//                    margin-top: 12;
+                    margin-end: 12;
+                    margin-bottom: 12;
+                    use-markup: true;
+                    label: "<span size='xx-large'><b>51</b></span>";
+                  }
+
+                  styles [
+                    "card",
+                  ]
+                }
+              }
             };
           }
         };

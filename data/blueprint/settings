@@ -5,3 +5,7 @@ show-code=false
 show-preview=true
 show-style=false
 show-ui=true
+show-console=true
+window-width=1920
+window-height=1040
+edited=true
