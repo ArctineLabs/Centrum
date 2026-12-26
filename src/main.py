@@ -33,7 +33,7 @@ class Centrum(Adw.Application):
             .strip()
         )
         
-        about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version_2}</b></span>"
+        about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version}</b></span>"
         
         # Labels
         about_os_name_label = self.builder.get_object("about_os_name")
