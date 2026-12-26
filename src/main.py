@@ -26,13 +26,20 @@ class Centrum(Adw.Application):
         about_os_version = os_info.get("VERSION_ID", "")
         about_os_version_proper = f"<span size='xx-large'><b>{about_os_version}</b></span>"
         
+        #: oh god i'm horrible at naming variables
+        about_gnome_version = subprocess.check_output(['gnome-shell', '--version'], stdout=subprocess.PIPE)
+        about_gnome_version_2 = about_gnome_version.stdout.replace("GNOME Shell ", "")
+        about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version_2}</b></span>"
+        
         # Labels
         about_os_name_label = self.builder.get_object("about_os_name")
         about_os_version_label = self.builder.get_object("about_os_version")
+        about_session_version_label = self.builder.get_object("about_session_version")
         
         # Set labels
         about_os_name_label.set_text(about_os_name)
         about_os_version_label.set_markup(about_os_version_proper)
+        about_session_version_label.set_markup(about_gnome_version_proper)
 
         
     def do_activate(self):

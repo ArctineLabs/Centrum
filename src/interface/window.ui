@@ -250,6 +250,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                               <object class="GtkGrid">
                                 <property name="row-spacing">12</property>
                                 <property name="column-spacing">6</property>
+                                <property name="halign">3</property>
                                 <child>
                                   <object class="GtkBox">
                                     <property name="orientation">1</property>
