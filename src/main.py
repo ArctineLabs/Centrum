@@ -27,7 +27,12 @@ class Centrum(Adw.Application):
         about_os_version_proper = f"<span size='xx-large'><b>{about_os_version}</b></span>"
         
         #: oh god i'm horrible at naming variables
-        about_gnome_version = subprocess.check_output(['gnome-shell', '--version'], stdout=subprocess.PIPE)
+        about_gnome_version = (
+            subprocess.check_output(['gnome-shell', '--version'], text=True)
+            .removeprefix("GNOME Shell ")
+            .strip()
+        )
+        
         about_gnome_version_2 = about_gnome_version.stdout.replace("GNOME Shell ", "")
         about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version_2}</b></span>"
         
