@@ -33,7 +33,6 @@ class Centrum(Adw.Application):
             .strip()
         )
         
-        about_gnome_version_2 = about_gnome_version.stdout.replace("GNOME Shell ", "")
         about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version_2}</b></span>"
         
         # Labels
