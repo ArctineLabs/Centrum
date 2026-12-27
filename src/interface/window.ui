@@ -157,21 +157,34 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwComboRow" id="drop_down">
-                                            <property name="title" translatable="yes">Choose an Item</property>
-                                            <property name="subtitle" translatable="yes">List of options from a drop down</property>
-                                            <property name="enable-search">true</property>
-                                            <property name="model">
-                                              <object class="GtkStringList" id="list">
-                                                <items>
-                                                  <item>Cat</item>
-                                                  <item>Dog</item>
-                                                  <item>Hippo</item>
-                                                  <item>Duck</item>
-                                                  <item>Dodo</item>
-                                                </items>
+                                          <object class="AdwExpanderRow" id="update_mode">
+                                            <property name="title" translatable="yes">Update mode</property>
+                                            <property name="subtitle" translatable="yes">Select how Centrum handles available updates.</property>
+                                            <property name="expanded">true</property>
+                                            <child>
+                                              <object class="AdwActionRow">
+                                                <property name="title" translatable="yes">Check Only</property>
+                                                <property name="subtitle" translatable="yes">Check for available updates without installing them.</property>
+                                                <child type="suffix">
+                                                  <object class="GtkCheckButton" id="check_only">
+                                                    <property name="active">true</property>
+                                                    <property name="valign">3</property>
+                                                  </object>
+                                                </child>
                                               </object>
-                                            </property>
+                                            </child>
+                                            <child>
+                                              <object class="AdwActionRow">
+                                                <property name="title" translatable="yes">Check &amp;amp; Update</property>
+                                                <property name="subtitle" translatable="yes">Check for and install available updates.</property>
+                                                <child type="suffix">
+                                                  <object class="GtkCheckButton" id="check_update">
+                                                    <property name="group">check_only</property>
+                                                    <property name="valign">3</property>
+                                                  </object>
+                                                </child>
+                                              </object>
+                                            </child>
                                           </object>
                                         </child>
                                         <child>

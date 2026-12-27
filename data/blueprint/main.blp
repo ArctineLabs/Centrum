@@ -139,20 +139,32 @@ Adw.ApplicationWindow main_window {
                         };
                       }
               
-                      Adw.ComboRow drop_down {
-                        title: _("Choose an Item");
-                        subtitle: _("List of options from a drop down");
-                        enable-search: true;
-              
-                        model: StringList list {
-                          strings [
-                            "Cat",
-                            "Dog",
-                            "Hippo",
-                            "Duck",
-                            "Dodo",
-                          ]
-                        };
+                      Adw.ExpanderRow update_mode {
+                        title: _("Update mode");
+                        subtitle: _("Select how Centrum handles available updates.");
+                        expanded: true;
+                      
+                        Adw.ActionRow {
+                          title: _("Check Only");
+                          subtitle: _("Check for available updates without installing them.");
+                      
+                          [suffix]
+                          Gtk.CheckButton check_only {
+                            active: true;
+                            valign: center;
+                          }
+                        }
+                      
+                        Adw.ActionRow {
+                          title: _("Check &amp; Update");
+                          subtitle: _("Check for and install available updates.");
+                      
+                          [suffix]
+                          Gtk.CheckButton check_update {
+                            group: check_only;
+                            valign: center;
+                          }
+                        }
                       }
               
                       Adw.ExpanderRow {
