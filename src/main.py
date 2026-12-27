@@ -5,9 +5,12 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
 from gi.repository import GLib, Gtk, Adw
+from pathlib import Path
+
+SOURCE_DIR = Path(__file__).resolve().parent
+UTENSILS = SOURCE_DIR / "scripts" / "utensils.sh"
 
 Adw.init()
-
 
 class Centrum(Adw.Application):
     def __init__(self):
@@ -53,6 +56,12 @@ class Centrum(Adw.Application):
 
     def on_sidebar_activated(self, listbox, row):
         print("Sidebar row activated...I guess?", row)
+        
+    def usroverlay(self):
+        subprocess.run(["bash", str(UTENSILS), "ulfs"], check=True)
+        
+    def open_dconf_editor(self):
+        subprocess.run(["dconf-editor"])
         
 #        window.set_application(self)
         
