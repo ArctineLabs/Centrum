@@ -54,8 +54,8 @@ class Centrum(Adw.Application):
         window.set_application(self)
         window.present()
 
-    def on_sidebar_activated(self, listbox, row):
-        print("Sidebar row activated...I guess?", row)
+    def on_sidebar_activated(self, listbox):
+        print("Sidebar row activated...I guess?")
         
     def usroverlay(*args):
         subprocess.run(["bash", str(UTENSILS), "ulfs"], check=True)
