@@ -1,15 +1,83 @@
 #!/bin/bash
 
+set -o pipefail
+# shellcheck disable=SC1091
+source /etc/os-release
+
 main() {
     case $1 in
         ulfs)
             unlockFilesystem
+        ;;
+
+        sreset)
+            settingsReset
+        ;;
+
+        dsave)
+            dconfDump
+        ;;
+
+        dload)
+            dconfRestore
+        ;;
+
+        rollback)
+            rollbackToggle
+        ;;
+
+        *)
+            echo "E: This tool is meant for Centrum, not as a standalone CLI. Only use this if you know what you are doing."
+            exit 1
         ;;
     esac
 }
 
 unlockFilesystem() {
     zenity --notification --text "$(sudo -A bootc usr-overlay)" || zenity --error --text="Failed to send usr-overlay request. This can be due to an authentication error, or an issue with bootc itself."
+}
+
+#factoryReset() {
+#    if zenity --question --text="Reset your $NAME installation to factory settings? This will create a fresh new installation state while preserving the old one (you can still roll back to it). Your system will reboot afterwards."; then
+#        factoryReset.reset
+#    else
+#        exit 1
+#    fi
+#}
+
+#factoryReset.reset() {
+#    sudo bootc install reset --experimental --apply 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Resetting system..." --pulsate
+#}
+
+settingsReset() {
+    if zenity --question --title "Reset all settings?" --text="Your personal files, and apps remain untouched. Your system will reboot afterwards."; then
+        settingsReset.reset
+    else
+        exit 1
+    fi
+}
+
+settingsReset.reset() {
+    dconf reset -f / 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Resetting settings... (dconf reset -f /)" --pulsate --no-cancel || return 1
+    reboot
+}
+
+dconfDump() {
+    TARGET="$(zenity --file-selection)"
+    if ! ERRMSG=$(dconf dump / > "$TARGET" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Backing up dconf registry..." --pulsate --auto-close --auto-kill); then
+        zenity --error --title="Backup failed" --text="Could not back up dconf settings:\n\n$ERRMSG"
+    fi
+}
+
+dconfRestore() {
+    SOURCE="$(zenity --file-selection)"
+    if ! ERRMSG=$(dconf load / < "$SOURCE" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Restoring dconf registry from backup..." --pulsate --auto-close --auto-kill); then
+        zenity --error --title="Restore failed" --text="Could not restore dconf settings:\n\n$ERRMSG"
+    fi
+}
+
+rollbackToggle() {
+    zenity --notification --text "$(sudo -A bootc rollback)" || zenity --error --text="Failed to toggle a rollback. This can be due to an authentication error, or an issue with bootc itself."
 }
 
 main "$*"

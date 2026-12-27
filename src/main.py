@@ -63,6 +63,18 @@ class Centrum(Adw.Application):
     def open_dconf_editor(*args):
         subprocess.Popen(["dconf-editor"])
         
+    def togglerollback(*args):
+        subprocess.run(["bash", str(UTENSILS), "rollback"], check=True)
+        
+    def import_dconf(*args):
+        subprocess.run(["bash", str(UTENSILS), "dload"], check=True)
+
+    def export_dconf(*args):
+        subprocess.run(["bash", str(UTENSILS), "dsave"], check=True)
+        
+    def reset_settings(*args):
+        subprocess.run(["bash", str(UTENSILS), "sreset"], check=True)
+        
 #        window.set_application(self)
         
         

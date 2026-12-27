@@ -8,7 +8,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
   <requires lib="gtk" version="4.0"/>
   <object class="AdwApplicationWindow" id="main_window">
     <property name="width-request">360</property>
-    <property name="height-request">200</property>
+    <property name="height-request">250</property>
     <property name="default-width">640</property>
     <property name="default-height">480</property>
     <property name="title" translatable="yes">ArctineOS Centrum</property>
@@ -221,6 +221,87 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                         <property name="child">
                           <object class="AdwStatusPage">
                             <property name="title" translatable="yes">Settings</property>
+                            <child>
+                              <object class="AdwClamp">
+                                <property name="maximum-size">500</property>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">1</property>
+                                    <child>
+                                      <object class="GtkListBox">
+                                        <property name="selection-mode">0</property>
+                                        <style>
+                                          <class name="boxed-list"/>
+                                        </style>
+                                        <child>
+                                          <object class="AdwActionRow">
+                                            <property name="title" translatable="yes">Toggle rollback</property>
+                                            <property name="subtitle" translatable="yes">If the next boot is set to rollback deployment (check the notification), restart to boot into it. This boots you back into the previous deployment.</property>
+                                            <property name="activatable">true</property>
+                                            <signal name="activated" handler="togglerollback"/>
+                                            <child type="prefix">
+                                              <object class="GtkImage">
+                                                <property name="icon-name">system-reboot-symbolic</property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="AdwExpanderRow">
+                                            <property name="title" translatable="yes">dconf Options...</property>
+                                            <child type="prefix">
+                                              <object class="GtkImage">
+                                                <property name="icon-name">document-properties-symbolic</property>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="AdwActionRow">
+                                                <property name="title" translatable="yes">Import (dconf) settings</property>
+                                                <property name="activatable">true</property>
+                                                <signal name="activated" handler="import_dconf"/>
+                                                <child type="prefix">
+                                                  <object class="GtkImage">
+                                                    <property name="icon-name">document-revert-symbolic</property>
+                                                  </object>
+                                                </child>
+                                              </object>
+                                            </child>
+                                            <child>
+                                              <object class="AdwActionRow">
+                                                <property name="title" translatable="yes">Export (dconf) settings</property>
+                                                <property name="activatable">true</property>
+                                                <signal name="activated" handler="export_dconf"/>
+                                                <child type="prefix">
+                                                  <object class="GtkImage">
+                                                    <property name="icon-name">document-new-symbolic</property>
+                                                  </object>
+                                                </child>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="AdwActionRow">
+                                            <property name="title" translatable="yes">Reset All Settings</property>
+                                            <property name="subtitle" translatable="yes">Your personal files, and apps remain untouched. Your system will reboot afterwards.</property>
+                                            <property name="activatable">true</property>
+                                            <style>
+                                              <class name="error"/>
+                                            </style>
+                                            <signal name="activated" handler="reset_settings"/>
+                                            <child type="prefix">
+                                              <object class="GtkImage">
+                                                <property name="icon-name">view-refresh-symbolic</property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
                           </object>
                         </property>
                       </object>
@@ -251,6 +332,11 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                             <property name="title" translatable="yes">Unlock filesystem</property>
                                             <property name="activatable">true</property>
                                             <signal name="activated" handler="usroverlay"/>
+                                            <child type="prefix">
+                                              <object class="GtkImage">
+                                                <property name="icon-name">changes-allow-symbolic</property>
+                                              </object>
+                                            </child>
                                           </object>
                                         </child>
                                         <child>
@@ -258,6 +344,11 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                             <property name="title" translatable="yes">Edit dconf registry</property>
                                             <property name="activatable">true</property>
                                             <signal name="activated" handler="open_dconf_editor"/>
+                                            <child type="prefix">
+                                              <object class="GtkImage">
+                                                <property name="icon-name">document-edit-symbolic</property>
+                                              </object>
+                                            </child>
                                           </object>
                                         </child>
                                       </object>

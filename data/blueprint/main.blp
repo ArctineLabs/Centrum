@@ -3,7 +3,7 @@ using Adw 1;
 
 Adw.ApplicationWindow main_window {
   width-request: 360;
-  height-request: 200;
+  height-request: 250;
   default-width: 640;
   default-height: 480;
   title: _("ArctineOS Centrum");
@@ -192,6 +192,76 @@ Adw.ApplicationWindow main_window {
 
             child: Adw.StatusPage {
               title: _("Settings");
+              Adw.Clamp {
+                  maximum-size: 500;
+              
+                  Box {
+                    orientation: vertical;
+              
+                    ListBox {
+                      selection-mode: none;
+              
+                      styles [
+                        "boxed-list",
+                      ]
+                      
+                      Adw.ActionRow {
+                        title: _("Toggle rollback");
+                        subtitle: _("If the next boot is set to rollback deployment (check the notification), restart to boot into it. This boots you back into the previous deployment.");
+                        activatable: true;
+                        activated => $togglerollback();
+                        
+                        [prefix]
+                        Gtk.Image {
+                          icon-name: "system-reboot-symbolic";
+                        }
+                      }
+                      
+                      Adw.ExpanderRow {
+                        title: _("dconf Options...");
+                        [prefix]
+                        Gtk.Image {
+                          icon-name: "document-properties-symbolic";
+                        }
+                        
+                        Adw.ActionRow {
+                          title: _("Import (dconf) settings");
+                          activatable: true;
+                          activated => $import_dconf();
+                          
+                          [prefix]
+                          Gtk.Image {
+                            icon-name: "document-revert-symbolic";
+                          }
+                        }
+                        
+                        Adw.ActionRow {
+                          title: _("Export (dconf) settings");
+                          activatable: true;
+                          activated => $export_dconf();
+
+                          [prefix]
+                          Gtk.Image {
+                            icon-name: "document-new-symbolic";
+                          }
+                        }
+                      }
+                      
+                      Adw.ActionRow {
+                        title: _("Reset All Settings");
+                        subtitle: _("Your personal files, and apps remain untouched. Your system will reboot afterwards.");
+                        activatable: true;
+                        styles ["error"]
+                        activated => $reset_settings();
+                        
+                        [prefix]
+                        Gtk.Image {
+                          icon-name: "view-refresh-symbolic";
+                        }
+                      }
+                    }
+                  }
+                }
             };
           }
 
@@ -221,12 +291,22 @@ Adw.ApplicationWindow main_window {
                         title: _("Unlock filesystem");
                         activatable: true;
                         activated => $usroverlay();
+                        
+                        [prefix]
+                        Gtk.Image {
+                          icon-name: "changes-allow-symbolic";
+                        }
                       }
                       
                       Adw.ActionRow {
                         title: _("Edit dconf registry");
                         activatable: true;
                         activated => $open_dconf_editor();
+                          
+                        [prefix]
+                        Gtk.Image {
+                          icon-name: "document-edit-symbolic";
+                        }
                       }
                     }
                   }
