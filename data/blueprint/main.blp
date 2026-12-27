@@ -135,6 +135,8 @@ Adw.ApplicationWindow main_window {
                             label: _("Start");
                             icon-name: "software-update-available-symbolic";
                           };
+                          
+                          clicked => $on_sidebar_activated();
                         }
                       }
                     }
