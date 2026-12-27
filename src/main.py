@@ -57,11 +57,11 @@ class Centrum(Adw.Application):
     def on_sidebar_activated(self, listbox, row):
         print("Sidebar row activated...I guess?", row)
         
-    def usroverlay():
+    def usroverlay(*args):
         subprocess.run(["bash", str(UTENSILS), "ulfs"], check=True)
         
-    def open_dconf_editor():
-        subprocess.run(["dconf-editor"])
+    def open_dconf_editor(*args):
+        subprocess.Popen(["dconf-editor"])
         
 #        window.set_application(self)
         
