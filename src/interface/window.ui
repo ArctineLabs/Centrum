@@ -165,6 +165,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                               <object class="AdwActionRow">
                                                 <property name="title" translatable="yes">Check Only</property>
                                                 <property name="subtitle" translatable="yes">Check for available updates without installing them.</property>
+                                                <property name="activatable-widget">check_only</property>
                                                 <child type="suffix">
                                                   <object class="GtkCheckButton" id="check_only">
                                                     <property name="active">true</property>
@@ -177,6 +178,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                               <object class="AdwActionRow">
                                                 <property name="title" translatable="yes">Check &amp;amp; Update</property>
                                                 <property name="subtitle" translatable="yes">Check for and install available updates.</property>
+                                                <property name="activatable-widget">check_update</property>
                                                 <child type="suffix">
                                                   <object class="GtkCheckButton" id="check_update">
                                                     <property name="group">check_only</property>
