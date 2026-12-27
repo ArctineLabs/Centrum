@@ -143,22 +143,26 @@ Adw.ApplicationWindow main_window {
                         title: _("Update mode");
                         subtitle: _("Select how Centrum handles available updates.");
                         expanded: true;
-                      
+
                         Adw.ActionRow {
                           title: _("Check Only");
                           subtitle: _("Check for available updates without installing them.");
-                      
+
+                          activatable-widget: check_only;
+
                           [suffix]
                           Gtk.CheckButton check_only {
                             active: true;
                             valign: center;
                           }
                         }
-                      
+
                         Adw.ActionRow {
                           title: _("Check &amp; Update");
                           subtitle: _("Check for and install available updates.");
-                      
+
+                          activatable-widget: check_update;
+
                           [suffix]
                           Gtk.CheckButton check_update {
                             group: check_only;
