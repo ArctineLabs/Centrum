@@ -149,7 +149,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                                     <property name="icon-name">software-update-available-symbolic</property>
                                                   </object>
                                                 </property>
-                                                <signal name="clicked" handler="on_sidebar_activated"/>
+                                                <signal name="clicked" handler="start_updat"/>
                                               </object>
                                             </child>
                                           </object>
