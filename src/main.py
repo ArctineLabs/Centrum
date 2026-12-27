@@ -44,6 +44,7 @@ class Centrum(Adw.Application):
         about_session_version_label = self.builder.get_object("about_session_version")
         self.split_view = self.builder.get_object("split_view")
         self.autoapplychkbx = self.builder.get_object("auto_apply_checkbox")
+        self.check_only = self.builder.get_object("check_only")
 
         # Set labels
         about_os_name_label.set_text(about_os_name)
