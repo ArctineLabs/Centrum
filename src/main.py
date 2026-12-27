@@ -43,6 +43,7 @@ class Centrum(Adw.Application):
         about_os_version_label = self.builder.get_object("about_os_version")
         about_session_version_label = self.builder.get_object("about_session_version")
         self.split_view = self.builder.get_object("split_view")
+        self.autoapplychkbx = self.builder.get_object("auto_apply_checkbox")
 
         # Set labels
         about_os_name_label.set_text(about_os_name)
@@ -55,7 +56,7 @@ class Centrum(Adw.Application):
         window.set_application(self)
         window.present()
 
-    def on_sidebar_activated(self, listbox):
+    def on_sidebar_activated(self, sidebar):
         self.split_view.props.show_content = True
         
     def usroverlay(*args):
@@ -75,6 +76,17 @@ class Centrum(Adw.Application):
         
     def reset_settings(*args):
         subprocess.run(["bash", str(UTENSILS), "sreset"], check=True)
+        
+    def start_update(self, button):
+        if self.check_only.get_active():
+            mode = "check"
+        else:
+            mode = "update"
+            
+        autoapply = self.autoapplychkbx.get_active()
+        
+        print(f"selected mode        : {mode}")
+        print(f"reboot after install?: {autoapply}")
         
 #        window.set_application(self)
         

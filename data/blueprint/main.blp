@@ -77,68 +77,6 @@ Adw.ApplicationWindow main_window {
                         "boxed-list",
                       ]
               
-                      Adw.ActionRow {
-                        title: _("Action Row Can Have a Prefix Child");
-              
-                        [prefix]
-                        CheckButton checkbox {
-                          active: true;
-                        }
-                      }
-              
-                      Adw.ActionRow {
-                        title: _("Action Row Can Have a Suffix Child");
-                        subtitle: _("The checkbox above controls the spinner");
-              
-                        [suffix]
-                        Spinner {
-                          spinning: bind checkbox.active;
-                        }
-                      }
-              
-                      Adw.ActionRow {
-                        title: _("Action Row Can Have an Activatable Widget");
-                        subtitle: _("Click on the row to activate it");
-                        activatable-widget: activatable_toggle;
-              
-                        [suffix]
-                        ToggleButton activatable_toggle {
-                          icon-name: "list-add-symbolic";
-                          valign: center;
-                        }
-                      }
-              
-                      Adw.ActionRow {
-                        styles [
-                          "property",
-                        ]
-              
-                        title: _("Property Row");
-                        subtitle: _("Deemphasizes the row title and emphasizes subtitle instead");
-                      }
-              
-                      Adw.EntryRow {
-                        title: _("A Row Can Be an Entry");
-                      }
-              
-                      Adw.SwitchRow {
-                        title: _("Switch Row");
-                        subtitle: _("Simple on/off control");
-                      }
-              
-                      Adw.SpinRow {
-                        title: _("Spin Row");
-                        subtitle: _("Increment or decrement a value");
-                        climb-rate: 0.2;
-              
-                        adjustment: Adjustment {
-                          lower: 0;
-                          upper: 100;
-                          value: 50;
-                          step-increment: 1;
-                        };
-                      }
-              
                       Adw.ExpanderRow update_mode {
                         title: _("Update mode");
                         subtitle: _("Select how Centrum handles available updates.");
@@ -170,34 +108,38 @@ Adw.ApplicationWindow main_window {
                           }
                         }
                       }
+                      
+                      Adw.ActionRow {
+                        title: _("Restart after updating");
+                        subtitle: _("Automatically reboot your device after the update successfully downloads and deploys");
               
-                      Adw.ExpanderRow {
-                        title: _("Rows Can Be Expandable");
-                        show-enable-switch: true;
+                        activatable: true;
+                        activatable-widget: auto_apply_checkbox;
               
-                        Adw.ActionRow {
-                          title: _("First Row");
+                        [suffix]
+                        CheckButton auto_apply_checkbox {
+                          active: false;
                         }
+                      }
               
-                        Adw.ActionRow {
-                          title: _("Second Row");
+                      Adw.ActionRow {
+                        title: _("Run selected update mode?");
+                        subtitle: _("If everything looks right, press Start.");
+              
+                        [suffix]
+                        Button update_button {
+                          valign: center;
+                          styles ["suggested-action"]
+                          
+                          child: Adw.ButtonContent {
+                            label: _("Start");
+                            icon-name: "software-update-available-symbolic";
+                          };
                         }
                       }
                     }
-              
-                    LinkButton {
-                      margin-top: 24;
-                      label: _("API Reference");
-                      uri: "https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.6/boxed-lists.html";
-                    }
-              
-                    LinkButton {
-                      label: _("Human Interface Guidelines");
-                      uri: "https://developer.gnome.org/hig/patterns/containers/boxed-lists.html";
-                    }
                   }
                 }
-
             };
           }
 
