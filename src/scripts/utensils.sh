@@ -63,7 +63,7 @@ settingsReset.reset() {
 }
 
 dconfDump() {
-    TARGET="$(zenity --file-selection --save --file-filter='*.ini' --filename='dconf-dump')"
+    TARGET="$(zenity --file-selection --save --file-filter='*.ini' --filename='dconf-dump.ini')"
     if ! ERRMSG=$(dconf dump / > "$TARGET" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Backing up dconf registry..." --pulsate --auto-close --auto-kill); then
         zenity --error --title="Backup failed" --text="Could not back up dconf settings:\n\n$ERRMSG"
     fi
