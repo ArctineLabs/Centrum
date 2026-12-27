@@ -38,11 +38,12 @@ class Centrum(Adw.Application):
         
         about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version}</b></span>"
         
-        # Labels
+        # UI objects
         about_os_name_label = self.builder.get_object("about_os_name")
         about_os_version_label = self.builder.get_object("about_os_version")
         about_session_version_label = self.builder.get_object("about_session_version")
-        
+        self.split_view = self.builder.get_object("split_view")
+
         # Set labels
         about_os_name_label.set_text(about_os_name)
         about_os_version_label.set_markup(about_os_version_proper)
@@ -55,7 +56,7 @@ class Centrum(Adw.Application):
         window.present()
 
     def on_sidebar_activated(self, listbox):
-        print("Sidebar row activated...I guess?")
+        self.split_view.props.show_content = True
         
     def usroverlay(*args):
         subprocess.run(["bash", str(UTENSILS), "ulfs"], check=True)
