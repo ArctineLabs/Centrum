@@ -9,6 +9,8 @@ pkgs.mkShell {
   packages = with pkgs; [
     blueprint-compiler
 
+    zenity
+
     gtk4
     libadwaita
     glib
