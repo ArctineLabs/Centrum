@@ -26,11 +26,36 @@ main() {
             rollbackToggle
         ;;
 
+        update)
+            bootcUpdate "$@"
+        ;;
+
         *)
             echo "E: This tool is meant for Centrum, not as a standalone CLI. Only use this if you know what you are doing."
             exit 1
         ;;
     esac
+}
+
+bootcUpdate() {
+    case $1 in
+        check)
+            COMMAND=(bootc update --check)
+        ;;
+        update)
+            if [[ $2 == True ]]; then
+                COMMAND=(bootc update --apply)
+            else
+                COMMAND=(bootc update)
+            fi
+        ;;
+        *)
+            echo "E: What are you trying to do?? Update through Centrum!"
+            return 1
+        ;;
+    esac
+    # run bootc upgrade with administrative perms | take the output of the command and forward it except every line starts with # | render it in Zenity
+    sudo -A "${COMMAND[@]}" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Updating system..." --pulsate --no-cancel
 }
 
 unlockFilesystem() {

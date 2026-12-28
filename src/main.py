@@ -89,6 +89,9 @@ class Centrum(Adw.Application):
         print(f"selected mode        : {mode}")
         print(f"reboot after install?: {autoapply}")
         
+        subprocess.run(["bash", str(UTENSILS), "update", mode, str(autoapply)], check=True)
+
+        
 #        window.set_application(self)
         
         
