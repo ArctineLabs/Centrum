@@ -42,6 +42,7 @@ bootcUpdate() {
     case $1 in
         check)
             COMMAND=(bootc update --check)
+            UPD_TITLE="Checking for updates..."
         ;;
         update)
             if [[ $2 == True ]]; then
@@ -49,6 +50,7 @@ bootcUpdate() {
             else
                 COMMAND=(bootc update)
             fi
+            UPD_TITLE="Updating system..."
         ;;
         *)
             echo "E: What are you trying to do?? Update through Centrum!"
@@ -56,7 +58,7 @@ bootcUpdate() {
         ;;
     esac
     # run bootc upgrade with administrative perms | take the output of the command and forward it except every line starts with # | render it in Zenity
-    sudo -A "${COMMAND[@]}" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Updating system..." --pulsate --no-cancel
+    sudo -A "${COMMAND[@]}" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="$UPD_TITLE" --pulsate --no-cancel
 }
 
 unlockFilesystem() {
