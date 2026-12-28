@@ -27,6 +27,7 @@ main() {
         ;;
 
         update)
+            shift
             bootcUpdate "$@"
         ;;
 
