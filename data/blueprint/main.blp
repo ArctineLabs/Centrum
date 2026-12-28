@@ -113,32 +113,28 @@ Adw.ApplicationWindow main_window {
                         title: _("Restart after updating");
                         subtitle: _("Automatically reboot your device after the update successfully downloads and deploys");
               
-                        activatable: true;
+                        sensitive: bind check_update.active;
                         activatable-widget: auto_apply_checkbox;
               
                         [suffix]
                         CheckButton auto_apply_checkbox {
+                          sensitive: bind check_update.active;
                           active: false;
                         }
                       }
-              
-                      Adw.ActionRow {
-                        title: _("Run selected update mode?");
-                        subtitle: _("If everything looks right, press Start.");
-              
-                        [suffix]
-                        Button update_button {
-                          valign: center;
-                          styles ["suggested-action"]
-                          
-                          child: Adw.ButtonContent {
-                            label: _("Start");
-                            icon-name: "software-update-available-symbolic";
-                          };
-                          
-                          clicked => $start_update();
-                        }
-                      }
+                    }
+
+                    Button update_button {
+                      valign: center;
+                      halign: center;
+                      styles ["suggested-action", "pill"]
+                        
+                      child: Adw.ButtonContent {
+                        label: _("Start");
+                        icon-name: "software-update-available-symbolic";
+                      };
+                      
+                      clicked => $start_update();
                     }
                   }
                 }
