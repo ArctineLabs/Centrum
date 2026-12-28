@@ -106,4 +106,4 @@ rollbackToggle() {
     zenity --notification --text "$(sudo -A bootc rollback)" || zenity --error --text="Failed to toggle a rollback. This can be due to an authentication error, or an issue with bootc itself."
 }
 
-main "$*"
+main "$@"
