@@ -78,15 +78,7 @@ unlockFilesystem() {
 #}
 
 settingsReset() {
-    if zenity --question --title "Reset all settings?" --text="Your personal files and apps remain untouched.\nPlease make sure to save all your work before doing this, because this action will log you out without confirmation afterwards."; then
-        settingsReset.reset
-    else
-        exit 1
-    fi
-}
-
-settingsReset.reset() {
-    dconf reset -f / 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="Resetting settings... (dconf reset -f /)" --pulsate --no-cancel || return 1
+    dconf reset -f /
     gnome-session-quit --logout --no-prompt --force
 }
 

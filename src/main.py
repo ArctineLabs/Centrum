@@ -1,5 +1,4 @@
-import sys, os, subprocess, signal, platform
-import gi
+import sys, os, subprocess, signal, platform, threading, gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
@@ -13,6 +12,50 @@ UTENSILS = SOURCE_DIR / "scripts" / "utensils.sh"
 CENTRUM_VERSION = "0.56"
 
 Adw.init()
+
+def Utensils_run(self, cmd):
+    self.output_buffer.set_text("")
+    
+    # run Utensils
+    process = subprocess.Popen(
+        ["bash", str(UTENSILS), cmd],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1
+    )
+    
+    
+    def get_out():
+        for line in process.stdout:
+            GLib.idle_add(self.append_output, line)
+            
+        process.wait()
+        GLib.idle_add(self.Utensils_fin, process.returncode)
+        
+    threading.Thread(
+        target=get_out,
+        daemon=True
+    ).start()
+    
+def Utensils_append_out(self, line):
+    buffer = self.output_buffer
+    buffer.insert(buffer.get_end_iter(), line)
+    
+    # keep latest output visible
+    self.output_view.scroll_to_iter(
+        buffer.get_end_iter(), 0, False, 0, 0
+    )
+    
+    return GLib.SOURCE_REMOVE
+
+def Utensils_fin(self, returncode):
+    if returncode == 0:
+        print("Utensils: exited successfully :p")
+    else:
+        print(f"Utensils: exited w/ code {returncode}")
+        
+    return GLib.SOURCE_REMOVE
 
 class Centrum(Adw.Application):
     def __init__(self):
@@ -74,8 +117,39 @@ class Centrum(Adw.Application):
     def export_dconf(*args):
         subprocess.run(["bash", str(UTENSILS), "dsave"], check=True)
         
-    def reset_settings(*args):
-        subprocess.run(["bash", str(UTENSILS), "sreset"], check=True)
+    def reset_settings(self, *args):
+        dialogue = Adw.AlertDialog(
+            heading="Reset all personal settings?",
+            body=(
+                "Your personal files and apps remain untouched.\n"
+                "Please make sure to save all your work before "
+                "continuing, as this action will log you out."
+            )
+        )
+
+        dialogue.add_response("cancel", "_Cancel")
+        dialogue.add_response("reset", "_Reset")
+
+        dialogue.set_response_appearance(
+            "reset",
+            Adw.ResponseAppearance.DESTRUCTIVE
+        )
+
+        dialogue.set_default_response("cancel")
+        dialogue.set_close_response("cancel")
+
+        dialogue.choose(
+            self.window,
+            None,
+            self.reset_settings_response
+        )
+        
+    def reset_settings_response(self, dialog, task):
+        response = dialog.choose_finish(task)
+
+        if response == "reset":
+            self.progress_dialog.present(self.window)
+            self.run_utensils("sreset")
         
     def open_about(*args):
         subprocess.Popen(["gnome-control-center", "system", "about"])
