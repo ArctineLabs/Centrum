@@ -46,7 +46,7 @@ class Centrum(Adw.Application):
         self.check_only = self.builder.get_object("check_only")
 
         # Set labels
-        about_os_label.set_text(about_os_name)
+        about_os_label.set_title(about_os_name)
         about_os_label.set_subtitle(about_os_version)
         about_session_label.set_markup(about_gnome_version)
         about_centrum_label.set_subtitle(CENTRUM_VERSION)
