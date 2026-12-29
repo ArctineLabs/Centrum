@@ -48,7 +48,7 @@ class Centrum(Adw.Application):
         # Set labels
         about_os_label.set_title(about_os_name)
         about_os_label.set_subtitle(about_os_version)
-        about_session_label.set_markup(about_gnome_version)
+        about_session_label.set_subtitle(about_gnome_version)
         about_centrum_label.set_subtitle(CENTRUM_VERSION)
         
     def do_activate(self):
