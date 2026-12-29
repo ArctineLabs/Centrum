@@ -50,23 +50,11 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
               <object class="AdwToolbarView">
                 <child type="top">
                   <object class="AdwHeaderBar">
-                    <property name="show-title">false</property>
+                    <property name="show-title">true</property>
                   </object>
                 </child>
                 <property name="content">
                   <object class="AdwViewStack" id="content_stack">
-                    <child>
-                      <object class="AdwViewStackPage">
-                        <property name="name">overview</property>
-                        <property name="title" translatable="yes">Overview</property>
-                        <property name="icon-name">starred-symbolic</property>
-                        <property name="child">
-                          <object class="AdwStatusPage">
-                            <property name="title" translatable="yes">WIP</property>
-                          </object>
-                        </property>
-                      </object>
-                    </child>
                     <child>
                       <object class="AdwViewStackPage">
                         <property name="name">updates</property>
@@ -197,6 +185,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                         <child>
                                           <object class="AdwExpanderRow">
                                             <property name="title" translatable="yes">dconf Options...</property>
+                                            <property name="subtitle" translatable="yes">Options related to dconf (includes your personal settings)</property>
                                             <child type="prefix">
                                               <object class="GtkImage">
                                                 <property name="icon-name">document-properties-symbolic</property>
@@ -230,8 +219,8 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                         </child>
                                         <child>
                                           <object class="AdwActionRow">
-                                            <property name="title" translatable="yes">Reset All Settings</property>
-                                            <property name="subtitle" translatable="yes">Your personal files, and apps remain untouched. Your system will reboot afterwards.</property>
+                                            <property name="title" translatable="yes">Reset All Personal Settings</property>
+                                            <property name="subtitle" translatable="yes">Your personal files and apps remain untouched. You will be logged out afterwards. To create a backup, view dconf options above this one.</property>
                                             <property name="activatable">true</property>
                                             <style>
                                               <class name="error"/>
@@ -278,6 +267,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                         <child>
                                           <object class="AdwActionRow">
                                             <property name="title" translatable="yes">Unlock filesystem</property>
+                                            <property name="subtitle" translatable="yes">This temporarily mounts a transient overlay on /usr that gets wiped on reboot. It allows you to install packages using pacman, or perform other operations that require read/write access to /usr.</property>
                                             <property name="activatable">true</property>
                                             <signal name="activated" handler="usroverlay"/>
                                             <child type="prefix">
@@ -290,6 +280,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                         <child>
                                           <object class="AdwActionRow">
                                             <property name="title" translatable="yes">Edit dconf registry</property>
+                                            <property name="subtitle" translatable="yes">This launches the dconf editor.</property>
                                             <property name="activatable">true</property>
                                             <signal name="activated" handler="open_dconf_editor"/>
                                             <child type="prefix">
@@ -318,64 +309,94 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                           <object class="AdwStatusPage">
                             <property name="title" translatable="yes">About</property>
                             <child>
-                              <object class="GtkGrid">
-                                <property name="row-spacing">12</property>
-                                <property name="column-spacing">6</property>
-                                <property name="halign">3</property>
+                              <object class="AdwClamp">
+                                <property name="maximum-size">500</property>
                                 <child>
                                   <object class="GtkBox">
                                     <property name="orientation">1</property>
-                                    <property name="spacing">12</property>
                                     <child>
-                                      <object class="GtkLabel" id="about_os_name">
-                                        <property name="halign">1</property>
-                                        <property name="margin-start">12</property>
-                                        <property name="margin-end">12</property>
-                                        <property name="margin-top">12</property>
-                                        <property name="label" translatable="yes">ArctineOS</property>
+                                      <object class="GtkListBox">
+                                        <property name="selection-mode">0</property>
+                                        <style>
+                                          <class name="boxed-list"/>
+                                        </style>
+                                        <child>
+                                          <object class="AdwActionRow" id="about_os">
+                                            <style>
+                                              <class name="property"/>
+                                            </style>
+                                            <property name="title" translatable="yes">ArctineOS</property>
+                                            <property name="subtitle" translatable="yes">Failed to load version</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="AdwActionRow" id="about_session">
+                                            <style>
+                                              <class name="property"/>
+                                            </style>
+                                            <property name="title" translatable="yes">GNOME Shell</property>
+                                            <property name="subtitle" translatable="yes">Failed to load version</property>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="AdwActionRow" id="about_centrum">
+                                            <style>
+                                              <class name="property"/>
+                                            </style>
+                                            <property name="title" translatable="yes">Centrum</property>
+                                            <property name="subtitle" translatable="yes">Failed to load version</property>
+                                          </object>
+                                        </child>
                                       </object>
                                     </child>
                                     <child>
-                                      <object class="GtkLabel" id="about_os_version">
-                                        <property name="halign">1</property>
-                                        <property name="margin-start">12</property>
-                                        <property name="margin-end">12</property>
-                                        <property name="margin-bottom">12</property>
-                                        <property name="use-markup">true</property>
-                                        <property name="label">&lt;span size='xx-large'&gt;&lt;b&gt;26.12&lt;/b&gt;&lt;/span&gt;</property>
+                                      <object class="GtkListBox">
+                                        <property name="selection-mode">0</property>
+                                        <style>
+                                          <class name="boxed-list"/>
+                                        </style>
+                                        <child>
+                                          <object class="AdwActionRow">
+                                            <property name="title" translatable="yes">Open "About" page in Settings</property>
+                                            <property name="subtitle" translatable="yes">View more system information.</property>
+                                            <property name="activatable">true</property>
+                                            <signal name="activated" handler="open_about"/>
+                                            <child type="prefix">
+                                              <object class="GtkImage">
+                                                <property name="icon-name">gnome-control-center-symbolic</property>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
+                                        <child>
+                                          <object class="AdwActionRow">
+                                            <property name="title" translatable="yes">&lt;b&gt;SPREAD THE LOVE&lt;/b&gt;</property>
+                                            <property name="subtitle" translatable="yes">We're not asking for any money, but we'd appreciate it if you share ArctineOS with friends, or send us your feedbacks!</property>
+                                            <child type="suffix">
+                                              <object class="GtkButton" id="about_button">
+                                                <property name="valign">3</property>
+                                                <style>
+                                                  <class name="suggested-action"/>
+                                                </style>
+                                                <property name="child">
+                                                  <object class="AdwButtonContent">
+                                                    <property name="label" translatable="yes">Open website</property>
+                                                    <property name="icon-name">user-home-symbolic</property>
+                                                  </object>
+                                                </property>
+                                                <signal name="clicked" handler="open_website"/>
+                                              </object>
+                                            </child>
+                                          </object>
+                                        </child>
                                       </object>
                                     </child>
-                                    <style>
-                                      <class name="card"/>
-                                    </style>
-                                  </object>
-                                </child>
-                                <child>
-                                  <object class="GtkBox">
-                                    <property name="orientation">1</property>
-                                    <property name="spacing">12</property>
                                     <child>
-                                      <object class="GtkLabel" id="about_session_name">
-                                        <property name="halign">1</property>
-                                        <property name="margin-start">12</property>
-                                        <property name="margin-end">12</property>
-                                        <property name="margin-top">12</property>
-                                        <property name="label" translatable="yes">GNOME Version</property>
+                                      <object class="GtkLinkButton">
+                                        <property name="label" translatable="yes">(Ↄ) Arctine Laboratories 2022-2026</property>
+                                        <property name="uri">https://arctine.rootsource.cc/</property>
                                       </object>
                                     </child>
-                                    <child>
-                                      <object class="GtkLabel" id="about_session_version">
-                                        <property name="halign">1</property>
-                                        <property name="margin-start">12</property>
-                                        <property name="margin-end">12</property>
-                                        <property name="margin-bottom">12</property>
-                                        <property name="use-markup">true</property>
-                                        <property name="label">&lt;span size='xx-large'&gt;&lt;b&gt;51&lt;/b&gt;&lt;/span&gt;</property>
-                                      </object>
-                                    </child>
-                                    <style>
-                                      <class name="card"/>
-                                    </style>
                                   </object>
                                 </child>
                               </object>
