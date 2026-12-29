@@ -42,20 +42,11 @@ Adw.ApplicationWindow main_window {
       child: Adw.ToolbarView {
         [top]
         Adw.HeaderBar {
-          show-title: false;
+          show-title: true;
         }
 
         content: Adw.ViewStack content_stack {
           // Section 1
-          Adw.ViewStackPage {
-            name: "overview";
-            title: _("Overview");
-            icon-name: "starred-symbolic";
-
-            child: Adw.StatusPage {
-              title: _("WIP");
-            };
-          }
 
           Adw.ViewStackPage {
             name: "updates";
@@ -175,6 +166,7 @@ Adw.ApplicationWindow main_window {
                       
                       Adw.ExpanderRow {
                         title: _("dconf Options...");
+                        subtitle: _("Options related to dconf (includes your personal settings)")
                         [prefix]
                         Gtk.Image {
                           icon-name: "document-properties-symbolic";
@@ -204,8 +196,8 @@ Adw.ApplicationWindow main_window {
                       }
                       
                       Adw.ActionRow {
-                        title: _("Reset All Settings");
-                        subtitle: _("Your personal files, and apps remain untouched. Your system will reboot afterwards.");
+                        title: _("Reset All Personal Settings");
+                        subtitle: _("Your personal files and apps remain untouched. You will be logged out afterwards. To create a backup, view dconf options above this one.");
                         activatable: true;
                         styles ["error"]
                         activated => $reset_settings();
@@ -245,6 +237,7 @@ Adw.ApplicationWindow main_window {
                       
                       Adw.ActionRow {
                         title: _("Unlock filesystem");
+                        subtitle: _("This temporarily mounts a transient overlay on /usr that gets wiped on reboot. It allows you to install packages using pacman, or perform other operations that require read/write access to /usr.");
                         activatable: true;
                         activated => $usroverlay();
                         
@@ -256,6 +249,7 @@ Adw.ApplicationWindow main_window {
                       
                       Adw.ActionRow {
                         title: _("Edit dconf registry");
+                        subtitle: _("This launches the dconf editor.");
                         activatable: true;
                         activated => $open_dconf_editor();
                           
@@ -278,7 +272,96 @@ Adw.ApplicationWindow main_window {
 
             child: Adw.StatusPage {
               title: _("About");
-              Grid {
+              
+              Adw.Clamp {
+                maximum-size: 500;
+            
+                Box {
+                  orientation: vertical;
+            
+                  ListBox {
+                    selection-mode: none;
+            
+                    styles [
+                      "boxed-list",
+                    ]
+                    
+                    Adw.ActionRow about_os {
+                      styles [
+                        "property",
+                      ]
+            
+                      title: _("ArctineOS");
+                      subtitle: _("Failed to load version");
+                    }
+
+                    Adw.ActionRow about_session {
+                      styles [
+                        "property",
+                      ]
+            
+                      title: _("GNOME Shell");
+                      subtitle: _("Failed to load version");
+                    }
+            
+                    Adw.ActionRow about_centrum {
+                      styles [
+                        "property",
+                      ]
+            
+                      title: _("Centrum");
+                      subtitle: _("Failed to load version");
+                    }
+                  }
+                  
+
+
+                  ListBox {
+                    selection-mode: none;
+            
+                    styles [
+                      "boxed-list",
+                    ]
+
+                    Adw.ActionRow {
+                      title: _("Open \"About\" page in Settings");
+                      subtitle: _("View more system information.");
+                      activatable: true;
+                      activated => $open_about();
+                      
+                      [prefix]
+                      Gtk.Image {
+                        icon-name: "gnome-control-center-symbolic";
+                      }
+                    }
+
+                    Adw.ActionRow {
+                      title: _("<b>SPREAD THE LOVE</b>");
+                      subtitle: _("We're not asking for any money, but we'd appreciate it if you share ArctineOS with friends, or send us your feedbacks!");
+            
+                      [suffix]
+                      Button about_button {
+                        valign: center;
+                        styles ["suggested-action"]
+                        
+                        child: Adw.ButtonContent {
+                          label: _("Open website");
+                          icon-name: "user-home-symbolic";
+                        };
+                        
+                        clicked => $open_website();
+                      }
+                    }
+                  }
+            
+                  LinkButton {
+                    label: _("(Ↄ) Arctine Laboratories 2022-2026");
+                    uri: "https://arctine.rootsource.cc/";
+                  }
+                }
+              }
+  
+/*              Grid {
                 row-spacing: 12;
                 column-spacing: 6;
                 halign: center;
@@ -286,6 +369,7 @@ Adw.ApplicationWindow main_window {
                 Box {
                   orientation: vertical;
                   spacing: 12;
+                  halign: fill;
 
                   Label about_os_name {
                     halign: start;
@@ -313,6 +397,7 @@ Adw.ApplicationWindow main_window {
                 Box {
                   orientation: vertical;
                   spacing: 12;
+                  halign: fill;
 
                   Label about_session_name {
                     halign: start;
@@ -335,7 +420,7 @@ Adw.ApplicationWindow main_window {
                   styles [
                     "card",
                   ]
-                }
+                } */
               }
             };
           }

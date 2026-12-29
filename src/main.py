@@ -10,6 +10,8 @@ from pathlib import Path
 SOURCE_DIR = Path(__file__).resolve().parent
 UTENSILS = SOURCE_DIR / "scripts" / "utensils.sh"
 
+CENTRUM_VERSION = "0.56"
+
 Adw.init()
 
 class Centrum(Adw.Application):
@@ -27,7 +29,6 @@ class Centrum(Adw.Application):
         os_info = platform.freedesktop_os_release()
         about_os_name = os_info.get("NAME", "Unknown OS")
         about_os_version = os_info.get("VERSION_ID", "")
-        about_os_version_proper = f"<span size='xx-large'><b>{about_os_version}</b></span>"
         
         #: oh god i'm horrible at naming variables
         about_gnome_version = (
@@ -35,22 +36,20 @@ class Centrum(Adw.Application):
             .removeprefix("GNOME Shell ")
             .strip()
         )
-        
-        about_gnome_version_proper = f"<span size='xx-large'><b>{about_gnome_version}</b></span>"
-        
+
         # UI objects
-        about_os_name_label = self.builder.get_object("about_os_name")
-        about_os_version_label = self.builder.get_object("about_os_version")
-        about_session_version_label = self.builder.get_object("about_session_version")
+        about_os_label = self.builder.get_object("about_os")
+        about_session_label = self.builder.get_object("about_session")
+        about_centrum_label = self.builder.get_object("about_centrum")
         self.split_view = self.builder.get_object("split_view")
         self.autoapplychkbx = self.builder.get_object("auto_apply_checkbox")
         self.check_only = self.builder.get_object("check_only")
 
         # Set labels
-        about_os_name_label.set_text(about_os_name)
-        about_os_version_label.set_markup(about_os_version_proper)
-        about_session_version_label.set_markup(about_gnome_version_proper)
-
+        about_os_label.set_text(about_os_name)
+        about_os_label.set_subtitle(about_os_version)
+        about_session_label.set_markup(about_gnome_version)
+        about_centrum_label.set_subtitle(CENTRUM_VERSION)
         
     def do_activate(self):
         window = self.builder.get_object("main_window")
@@ -61,13 +60,13 @@ class Centrum(Adw.Application):
         self.split_view.props.show_content = True
         
     def usroverlay(*args):
-        subprocess.run(["bash", str(UTENSILS), "ulfs"], check=True)
+        subprocess.Popen(["bash", str(UTENSILS), "ulfs"], check=True)
         
     def open_dconf_editor(*args):
         subprocess.Popen(["dconf-editor"])
         
     def togglerollback(*args):
-        subprocess.run(["bash", str(UTENSILS), "rollback"], check=True)
+        subprocess.Popen(["bash", str(UTENSILS), "rollback"], check=True)
         
     def import_dconf(*args):
         subprocess.run(["bash", str(UTENSILS), "dload"], check=True)
@@ -77,6 +76,12 @@ class Centrum(Adw.Application):
         
     def reset_settings(*args):
         subprocess.run(["bash", str(UTENSILS), "sreset"], check=True)
+        
+    def open_about(*args):
+        subprocess.Popen(["gnome-control-center", "system", "about"], check=True)
+        
+    def open_website(*args):
+        subprocess.Popen(["xdg-open", "https://arctine.rootsource.cc/OS"], check=True)
         
     def start_update(self, button):
         if self.check_only.get_active():
