@@ -58,11 +58,11 @@ bootcUpdate() {
         ;;
     esac
     # run bootc upgrade with administrative perms | take the output of the command and forward it except every line starts with # | render it in Zenity
-    sudo -A "${COMMAND[@]}" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="$UPD_TITLE" --pulsate --no-cancel
+    pkexec "${COMMAND[@]}" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="$UPD_TITLE" --pulsate --no-cancel
 }
 
 unlockFilesystem() {
-    zenity --notification --text "$(sudo -A bootc usr-overlay)" || zenity --error --text="Failed to send usr-overlay request. This can be due to an authentication error, or an issue with bootc itself."
+    zenity --notification --text "$(pkexec bootc usr-overlay)" || zenity --error --text="Failed to send usr-overlay request. This can be due to an authentication error, or an issue with bootc itself."
 }
 
 #factoryReset() {
@@ -105,7 +105,7 @@ dconfRestore() {
 }
 
 rollbackToggle() {
-    zenity --notification --text "$(sudo -A bootc rollback)" || zenity --error --text="Failed to toggle a rollback. This can be due to an authentication error, or an issue with bootc itself."
+    zenity --notification --text "$(pkexec bootc rollback)" || zenity --error --text="Failed to toggle a rollback. This can be due to an authentication error, or an issue with bootc itself."
 }
 
 main "$@"
