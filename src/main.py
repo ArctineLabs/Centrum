@@ -60,13 +60,13 @@ class Centrum(Adw.Application):
         self.split_view.props.show_content = True
         
     def usroverlay(*args):
-        subprocess.Popen(["bash", str(UTENSILS), "ulfs"], check=True)
+        subprocess.Popen(["bash", str(UTENSILS), "ulfs"])
         
     def open_dconf_editor(*args):
         subprocess.Popen(["dconf-editor"])
         
     def togglerollback(*args):
-        subprocess.Popen(["bash", str(UTENSILS), "rollback"], check=True)
+        subprocess.Popen(["bash", str(UTENSILS), "rollback"])
         
     def import_dconf(*args):
         subprocess.run(["bash", str(UTENSILS), "dload"], check=True)
@@ -78,10 +78,10 @@ class Centrum(Adw.Application):
         subprocess.run(["bash", str(UTENSILS), "sreset"], check=True)
         
     def open_about(*args):
-        subprocess.Popen(["gnome-control-center", "system", "about"], check=True)
+        subprocess.Popen(["gnome-control-center", "system", "about"])
         
     def open_website(*args):
-        subprocess.Popen(["xdg-open", "https://arctine.rootsource.cc/OS"], check=True)
+        subprocess.Popen(["xdg-open", "https://arctine.rootsource.cc/OS"])
         
     def start_update(self, button):
         if self.check_only.get_active():
