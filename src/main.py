@@ -95,9 +95,9 @@ class Centrum(Adw.Application):
         about_centrum_label.set_subtitle(CENTRUM_VERSION)
         
     def do_activate(self):
-        window = self.builder.get_object("main_window")
-        window.set_application(self)
-        window.present()
+        self.window = self.builder.get_object("main_window")
+        self.window.set_application(self)
+        self.window.present()
 
     def on_sidebar_activated(self, sidebar):
         self.split_view.props.show_content = True
@@ -149,7 +149,7 @@ class Centrum(Adw.Application):
 
         if response == "reset":
             self.progress_dialog.present(self.window)
-            self.run_utensils("sreset")
+            self.Utensils_run("sreset")
         
     def open_about(*args):
         subprocess.Popen(["gnome-control-center", "system", "about"])
