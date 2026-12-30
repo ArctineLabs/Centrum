@@ -45,7 +45,6 @@ class Centrum(Adw.Application):
         self.check_only = self.builder.get_object("check_only")
         
         self.progress_dialog = self.builder.get_object("progress_dialog")
-        print("Progress dialog:", self.progress_dialog)
         self.output_view = self.builder.get_object("output_view")
         self.output_buffer = self.output_view.get_buffer()
         
@@ -136,6 +135,7 @@ class Centrum(Adw.Application):
         print(f"selected mode        : {mode}")
         print(f"reboot after install?: {autoapply}")
         
+        self.progress_dialog.present(self.window)
         self.Utensils_run(update_title, "update", mode, str(autoapply))
 #        subprocess.run(["bash", str(UTENSILS), "update", mode, str(autoapply)], check=True)
         
