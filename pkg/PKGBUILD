@@ -1,0 +1,26 @@
+pkgname=centrum
+pkgver=0.58
+pkgrel=0
+pkgdesc=""
+arch=('x86_64')
+url="https://github.com/ArctineLabs/Centrum"
+license=('GPL3')
+depends=(
+    'bootc'
+    'gnome-control-center'
+    'gnome-shell'
+    'dconf'
+    'dconf-editor'
+    'python'
+    'python-gobject'
+    'xdg-utils'
+    'zenity'
+)
+
+package () {
+    mkdir -pv $pkgdir/usr/lib/centrum/scripts
+    mkdir -pv $pkgdir/usr/share/licenses/centrum/
+
+    cp -Rv $srcdir/../src/* $pkgdir/usr/lib/centrum
+    cp -Rv $srcdir/LICENSE $pkgdir/usr/share/licenses/centrum
+}
