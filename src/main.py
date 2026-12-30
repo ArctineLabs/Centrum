@@ -181,6 +181,7 @@ class Centrum(Adw.Application):
 
     def Utensils_fin(self, returncode):
         self.spinner.stop()
+        self.spinner.set_visible(False)
         self.progress_button.set_visible(True)
 
         if returncode == 0:
