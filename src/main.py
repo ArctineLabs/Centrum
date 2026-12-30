@@ -9,7 +9,7 @@ from pathlib import Path
 SOURCE_DIR = Path(__file__).resolve().parent
 UTENSILS = SOURCE_DIR / "scripts" / "utensils.sh"
 
-CENTRUM_VERSION = "0.56"
+CENTRUM_VERSION = "0.57"
 
 Adw.init()
 
@@ -45,6 +45,7 @@ class Centrum(Adw.Application):
         self.check_only = self.builder.get_object("check_only")
         
         self.progress_dialog = self.builder.get_object("progress_dialog")
+        print("Progress dialog:", self.progress_dialog)
         self.output_view = self.builder.get_object("output_view")
         self.output_buffer = self.output_view.get_buffer()
         
