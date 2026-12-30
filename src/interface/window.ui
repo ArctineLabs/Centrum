@@ -425,13 +425,22 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
           </object>
         </child>
         <child>
-          <object class="GtkLabel">
-            <property name="label" translatable="yes">Running...</property>
+          <object class="GtkLabel" id="progress_title">
+            <property name="label" translatable="yes">Working...</property>
+            <property name="halign">1</property>
+            <property name="css-classes">title-2</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="progress_label">
+            <property name="label" translatable="yes">Don't close Centrum while this is running.</property>
+            <property name="halign">0</property>
           </object>
         </child>
         <child>
           <object class="GtkScrolledWindow">
-            <property name="min-content-height">250</property>
+            <property name="min-content-height">190</property>
+            <property name="min-content-width">250</property>
             <child>
               <object class="GtkTextView" id="output_view">
                 <property name="editable">false</property>
