@@ -438,12 +438,20 @@ Adw.Dialog progress_dialog {
       spinning: true;
     }
 
+    Label progress_title {
+      label: _("Working...");
+      halign: start;
+      css-classes: ["title-2"];
+    }
+
     Label progress_label {
-      label: _("Running...");
+      label: _("Don't close Centrum while this is running.");
+      halign: fill;
     }
 
     ScrolledWindow {
-      min-content-height: 250;
+      min-content-height: 190;
+      min-content-width: 250;
 
       TextView output_view {
         editable: false;

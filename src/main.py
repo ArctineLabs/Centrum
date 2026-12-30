@@ -49,7 +49,7 @@ class Centrum(Adw.Application):
         self.output_buffer = self.output_view.get_buffer()
         
         self.progress_button = self.builder.get_object("progress_button")
-        self.progress_label = self.builder.get_object("progress_label")
+        self.progress_title = self.builder.get_object("progress_title")
         self.progress_button.set_visible(False)
         self.spinner = self.builder.get_object("spinner")
 
@@ -114,7 +114,7 @@ class Centrum(Adw.Application):
 
         if response == "reset":
             self.progress_dialog.present(self.window)
-            self.Utensils_run("sreset")
+            self.Utensils_run("Resetting settings...", "sreset")
         
     def open_about(*args):
         subprocess.Popen(["gnome-control-center", "system", "about"])
@@ -125,32 +125,36 @@ class Centrum(Adw.Application):
     def start_update(self, button):
         if self.check_only.get_active():
             mode = "check"
+            update_title = "Checking for updates..."
         else:
             mode = "update"
+            update_title = "Updating system..."
             
         autoapply = self.autoapplychkbx.get_active()
         
         print(f"selected mode        : {mode}")
         print(f"reboot after install?: {autoapply}")
         
-        subprocess.run(["bash", str(UTENSILS), "update", mode, str(autoapply)], check=True)
+        self.Utensils_run(update_title, "update", mode, str(autoapply))
+#        subprocess.run(["bash", str(UTENSILS), "update", mode, str(autoapply)], check=True)
         
-    def Utensils_run(self, cmd):
+    def Utensils_run(self, title, cmd, *args):
         self.output_buffer.set_text("")
         self.progress_button.set_visible(False)
+        
+        self.progress_title.set_title(title)
 
         # run Utensils
         self.spinner.start()
 
         process = subprocess.Popen(
-            ["bash", str(UTENSILS), cmd],
+            ["bash", str(UTENSILS), cmd, *args],
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
             bufsize=1
         )
-    
-    
+
         def get_out():
             for line in process.stdout:
                 GLib.idle_add(self.Utensils_append_out, line)

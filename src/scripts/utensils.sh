@@ -58,7 +58,7 @@ bootcUpdate() {
         ;;
     esac
     # run bootc upgrade with administrative perms | take the output of the command and forward it except every line starts with # | render it in Zenity
-    pkexec "${COMMAND[@]}" 2>&1 | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="$UPD_TITLE" --pulsate --no-cancel
+    pkexec "${COMMAND[@]}" 2>&1 # | while IFS= read -r line; do echo "# $line"; done | zenity --progress --title="$UPD_TITLE" --pulsate --no-cancel
 }
 
 unlockFilesystem() {
