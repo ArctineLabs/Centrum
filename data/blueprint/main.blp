@@ -278,17 +278,17 @@ Adw.ApplicationWindow main_window {
             
                 Box {
                   orientation: vertical;
-            
+
+                  Gtk.Image about_logo {
+                    pixel-size: 64;
+                  }
+
                   ListBox {
                     selection-mode: none;
             
                     styles [
                       "boxed-list",
                     ]
-                    
-                    Gtk.Image about_logo {
-                      pixel-size: 64;
-                    }
                     
                     Adw.ActionRow about_os {
                       styles [

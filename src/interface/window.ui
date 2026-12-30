@@ -315,16 +315,16 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                   <object class="GtkBox">
                                     <property name="orientation">1</property>
                                     <child>
+                                      <object class="GtkImage" id="about_logo">
+                                        <property name="pixel-size">64</property>
+                                      </object>
+                                    </child>
+                                    <child>
                                       <object class="GtkListBox">
                                         <property name="selection-mode">0</property>
                                         <style>
                                           <class name="boxed-list"/>
                                         </style>
-                                        <child>
-                                          <object class="GtkImage" id="about_logo">
-                                            <property name="pixel-size">64</property>
-                                          </object>
-                                        </child>
                                         <child>
                                           <object class="AdwActionRow" id="about_os">
                                             <style>
