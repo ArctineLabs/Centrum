@@ -7,6 +7,7 @@ from gi.repository import GLib, Gtk, Adw
 from pathlib import Path
 
 SOURCE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(SOURCE_DIR).resolve().parent
 UTENSILS = SOURCE_DIR / "scripts" / "utensils.sh"
 
 CENTRUM_VERSION = "0.58"
@@ -22,7 +23,7 @@ class Centrum(Adw.Application):
         GLib.set_application_name("ArctineOS Centrum")
 
         self.builder = Gtk.Builder(self)
-        self.builder.add_from_file(str(SOURCE_DIR / "src/interface/window.ui"))
+        self.builder.add_from_file(str(SOURCE_DIR / "interface/window.ui"))
         
         # Values from the system
         os_info = platform.freedesktop_os_release()
@@ -61,7 +62,7 @@ class Centrum(Adw.Application):
         about_session_label.set_subtitle(about_gnome_version)
         about_centrum_label.set_subtitle(CENTRUM_VERSION)
         
-        self.about_logo.set_from_file(str(SOURCE_DIR / "assets/centrum.svg"))
+        self.about_logo.set_from_file(str(ROOT_DIR / "assets/icons/centrum.svg"))
         
     def do_activate(self):
         self.window = self.builder.get_object("main_window")
