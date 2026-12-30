@@ -142,7 +142,7 @@ class Centrum(Adw.Application):
     def Utensils_run(self, title, cmd, *args):
         self.output_buffer.set_text("")
         self.progress_button.set_visible(False)
-        
+        self.spinner.set_visible(True)
         self.progress_title.set_label(title)
 
         # run Utensils
