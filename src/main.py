@@ -13,50 +13,6 @@ CENTRUM_VERSION = "0.56"
 
 Adw.init()
 
-def Utensils_run(self, cmd):
-    self.output_buffer.set_text("")
-    
-    # run Utensils
-    process = subprocess.Popen(
-        ["bash", str(UTENSILS), cmd],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1
-    )
-    
-    
-    def get_out():
-        for line in process.stdout:
-            GLib.idle_add(self.append_output, line)
-            
-        process.wait()
-        GLib.idle_add(self.Utensils_fin, process.returncode)
-        
-    threading.Thread(
-        target=get_out,
-        daemon=True
-    ).start()
-    
-def Utensils_append_out(self, line):
-    buffer = self.output_buffer
-    buffer.insert(buffer.get_end_iter(), line)
-    
-    # keep latest output visible
-    self.output_view.scroll_to_iter(
-        buffer.get_end_iter(), 0, False, 0, 0
-    )
-    
-    return GLib.SOURCE_REMOVE
-
-def Utensils_fin(self, returncode):
-    if returncode == 0:
-        print("Utensils: exited successfully :p")
-    else:
-        print(f"Utensils: exited w/ code {returncode}")
-        
-    return GLib.SOURCE_REMOVE
-
 class Centrum(Adw.Application):
     def __init__(self):
         super().__init__(
@@ -73,7 +29,7 @@ class Centrum(Adw.Application):
         about_os_name = os_info.get("NAME", "Unknown OS")
         about_os_version = os_info.get("VERSION_ID", "")
         
-        #: oh god i'm horrible at naming variables
+            #: oh god i'm horrible at naming variables
         about_gnome_version = (
             subprocess.check_output(['gnome-shell', '--version'], text=True)
             .removeprefix("GNOME Shell ")
@@ -87,6 +43,14 @@ class Centrum(Adw.Application):
         self.split_view = self.builder.get_object("split_view")
         self.autoapplychkbx = self.builder.get_object("auto_apply_checkbox")
         self.check_only = self.builder.get_object("check_only")
+        
+        self.progress_dialog = self.builder.get_object("progress_dialog")
+        self.output_view = self.builder.get_object("output_view")
+        self.output_buffer = self.output_view.get_buffer()
+        
+        self.progress_button = self.builder.get_object("progress_button")
+        self.progress_button.set_visible(False)
+        self.spinner = self.builder.get_object("spinner")
 
         # Set labels
         about_os_label.set_title(about_os_name)
@@ -169,10 +133,61 @@ class Centrum(Adw.Application):
         print(f"reboot after install?: {autoapply}")
         
         subprocess.run(["bash", str(UTENSILS), "update", mode, str(autoapply)], check=True)
+        
+    def Utensils_run(self, cmd):
+        self.output_buffer.set_text("")
+        self.progress_button.set_visible(False)
 
-        
-#        window.set_application(self)
-        
-        
+        # run Utensils
+        self.spinner.start()
+
+        process = subprocess.Popen(
+            ["bash", str(UTENSILS), cmd],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1
+        )
+    
+    
+        def get_out():
+            for line in process.stdout:
+                GLib.idle_add(self.Utensils_append_out, line)
+
+            process.wait()
+            GLib.idle_add(self.Utensils_fin, process.returncode)
+
+        threading.Thread(
+            target=get_out,
+            daemon=True
+        ).start()
+
+    def Utensils_append_out(self, line):
+        buffer = self.output_buffer
+        buffer.insert(buffer.get_end_iter(), line)
+
+        # keep latest output visible
+        self.output_view.scroll_to_iter(
+            buffer.get_end_iter(), 0, False, 0, 0
+        )
+
+        return GLib.SOURCE_REMOVE
+
+    def Utensils_fin(self, returncode):
+        self.spinner.stop()
+        self.progress_button.set_visible(True)
+
+        if returncode == 0:
+            print("Utensils: exited successfully :p")
+            self.progress_button.set_label("OK")
+        else:
+            print(f"Utensils: exited w/ code {returncode}")
+            self.progress_button.set_label("Close")
+
+        return GLib.SOURCE_REMOVE
+
+    def on_progress_close(self, *args):
+        self.progress_dialog.close()
+
 app = Centrum()
 app.run(sys.argv)

@@ -36,7 +36,7 @@ Adw.ApplicationWindow main_window {
     };
 
     content: Adw.NavigationPage {
-      title: _("Content");
+      title: _("Centrum");
       tag: "content";
 
       child: Adw.ToolbarView {
@@ -429,3 +429,33 @@ Adw.ApplicationWindow main_window {
   };
 }
 
+Adw.Dialog progress_dialog {
+  child: Box {
+    orientation: vertical;
+    spacing: 12;
+
+    Spinner spinner {
+      spinning: true;
+    }
+
+    Label {
+      label: _("Running...");
+    }
+
+    ScrolledWindow {
+      min-content-height: 250;
+
+      TextView output_view {
+        editable: false;
+        monospace: true;
+        wrap-mode: word_char;
+      }
+    }
+    
+    Button progress_button {
+      label: _("OK");
+      halign: end;
+      clicked => $on_progress_close();
+    }
+  };
+}

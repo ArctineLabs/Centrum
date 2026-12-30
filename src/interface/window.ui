@@ -44,7 +44,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
         </property>
         <property name="content">
           <object class="AdwNavigationPage">
-            <property name="title" translatable="yes">Content</property>
+            <property name="title" translatable="yes">Centrum</property>
             <property name="tag">content</property>
             <property name="child">
               <object class="AdwToolbarView">
@@ -411,6 +411,43 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
             </property>
           </object>
         </property>
+      </object>
+    </property>
+  </object>
+  <object class="AdwDialog" id="progress_dialog">
+    <property name="child">
+      <object class="GtkBox">
+        <property name="orientation">1</property>
+        <property name="spacing">12</property>
+        <child>
+          <object class="GtkSpinner" id="spinner">
+            <property name="spinning">true</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel">
+            <property name="label" translatable="yes">Running...</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkScrolledWindow">
+            <property name="min-content-height">250</property>
+            <child>
+              <object class="GtkTextView" id="output_view">
+                <property name="editable">false</property>
+                <property name="monospace">true</property>
+                <property name="wrap-mode">3</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="progress_button">
+            <property name="label" translatable="yes">OK</property>
+            <property name="halign">2</property>
+            <signal name="clicked" handler="on_progress_close"/>
+          </object>
+        </child>
       </object>
     </property>
   </object>
