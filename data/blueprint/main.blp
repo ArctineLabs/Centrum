@@ -2,7 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 Adw.ApplicationWindow main_window {
-  width-request: 260;
+  width-request: 300;
   height-request: 200;
   default-width: 640;
   default-height: 480;
@@ -453,6 +453,7 @@ Adw.Dialog progress_dialog {
       Label progress_title {
         label: _("Working...");
         halign: start;
+        wrap: true;
         css-classes: ["title-2"];
       }
     }
@@ -460,6 +461,7 @@ Adw.Dialog progress_dialog {
     Label progress_label {
       label: _("Don't close Centrum while this is running.");
       halign: fill;
+      wrap: true;
       xalign: 0;
     }
 

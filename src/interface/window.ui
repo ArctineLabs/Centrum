@@ -7,7 +7,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
 <interface>
   <requires lib="gtk" version="4.0"/>
   <object class="AdwApplicationWindow" id="main_window">
-    <property name="width-request">260</property>
+    <property name="width-request">300</property>
     <property name="height-request">200</property>
     <property name="default-width">640</property>
     <property name="default-height">480</property>
@@ -441,6 +441,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
               <object class="GtkLabel" id="progress_title">
                 <property name="label" translatable="yes">Working...</property>
                 <property name="halign">1</property>
+                <property name="wrap">true</property>
                 <property name="css-classes">title-2</property>
               </object>
             </child>
@@ -450,6 +451,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
           <object class="GtkLabel" id="progress_label">
             <property name="label" translatable="yes">Don't close Centrum while this is running.</property>
             <property name="halign">0</property>
+            <property name="wrap">true</property>
             <property name="xalign">0</property>
           </object>
         </child>

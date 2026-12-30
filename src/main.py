@@ -10,7 +10,7 @@ SOURCE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = Path(SOURCE_DIR).resolve().parent
 UTENSILS = SOURCE_DIR / "scripts" / "utensils.sh"
 
-CENTRUM_VERSION = "0.58"
+CENTRUM_VERSION = "0.59"
 
 Adw.init()
 
