@@ -22,7 +22,7 @@ class Centrum(Adw.Application):
         GLib.set_application_name("ArctineOS Centrum")
 
         self.builder = Gtk.Builder(self)
-        self.builder.add_from_file("src/interface/window.ui")
+        self.builder.add_from_file(str(SOURCE_DIR / "src/interface/window.ui"))
         
         # Values from the system
         os_info = platform.freedesktop_os_release()
@@ -52,12 +52,16 @@ class Centrum(Adw.Application):
         self.progress_title = self.builder.get_object("progress_title")
         self.progress_button.set_visible(False)
         self.spinner = self.builder.get_object("spinner")
+        
+        self.about_logo = self.builder.get_object("about_logo")
 
-        # Set labels
+        # Set values
         about_os_label.set_title(about_os_name)
         about_os_label.set_subtitle(about_os_version)
         about_session_label.set_subtitle(about_gnome_version)
         about_centrum_label.set_subtitle(CENTRUM_VERSION)
+        
+        self.about_logo.set_from_file(str(SOURCE_DIR / "assets/centrum.svg"))
         
     def do_activate(self):
         self.window = self.builder.get_object("main_window")

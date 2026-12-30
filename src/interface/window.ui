@@ -321,6 +321,11 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                           <class name="boxed-list"/>
                                         </style>
                                         <child>
+                                          <object class="GtkImage" id="about_logo">
+                                            <property name="pixel-size">64</property>
+                                          </object>
+                                        </child>
+                                        <child>
                                           <object class="AdwActionRow" id="about_os">
                                             <style>
                                               <class name="property"/>
