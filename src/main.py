@@ -49,6 +49,7 @@ class Centrum(Adw.Application):
         self.output_buffer = self.output_view.get_buffer()
         
         self.progress_button = self.builder.get_object("progress_button")
+        self.progress_label = self.builder.get_object("progress_label")
         self.progress_button.set_visible(False)
         self.spinner = self.builder.get_object("spinner")
 
