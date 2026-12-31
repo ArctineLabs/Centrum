@@ -360,6 +360,15 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                             <property name="subtitle" translatable="yes">Failed to load version</property>
                                           </object>
                                         </child>
+                                        <child>
+                                          <object class="AdwActionRow" id="about_license">
+                                            <style>
+                                              <class name="property"/>
+                                            </style>
+                                            <property name="title" translatable="yes">Licence (for Centrum and ArctineOS)</property>
+                                            <property name="subtitle" translatable="yes">GPLv3</property>
+                                          </object>
+                                        </child>
                                       </object>
                                     </child>
                                     <child>
@@ -408,6 +417,12 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                       <object class="GtkLinkButton">
                                         <property name="label" translatable="yes">(Ↄ) Arctine Laboratories 2022-2026</property>
                                         <property name="uri">https://arctine.rootsource.cc/</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLinkButton">
+                                        <property name="label" translatable="yes">View source code</property>
+                                        <property name="uri">https://github.com/ArctineLabs/Centrum</property>
                                       </object>
                                     </child>
                                   </object>

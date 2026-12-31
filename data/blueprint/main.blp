@@ -324,6 +324,15 @@ Adw.ApplicationWindow main_window {
                       title: _("Centrum");
                       subtitle: _("Failed to load version");
                     }
+                    
+                    Adw.ActionRow about_license {
+                      styles [
+                        "property",
+                      ]
+            
+                      title: _("Licence (for Centrum and ArctineOS)");
+                      subtitle: _("GPLv3");
+                    }
                   }
                   
 
@@ -369,6 +378,11 @@ Adw.ApplicationWindow main_window {
                   LinkButton {
                     label: _("(Ↄ) Arctine Laboratories 2022-2026");
                     uri: "https://arctine.rootsource.cc/";
+                  }
+                  
+                  LinkButton {
+                    label: _("View source code");
+                    uri: "https://github.com/ArctineLabs/Centrum";
                   }
                 }
               }
