@@ -3,7 +3,7 @@ import sys, os, subprocess, signal, platform, threading, gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import GLib, Gtk, Adw
+from gi.repository import GLib, Gtk, Adw, Gio
 from pathlib import Path
 
 SOURCE_DIR = Path(__file__).resolve().parent
@@ -125,8 +125,12 @@ class Centrum(Adw.Application):
         subprocess.Popen(["gnome-control-center", "system", "about"])
         
     def open_website(*args):
-        subprocess.Popen(["xdg-open", "https://arctine.rootsource.cc/OS"])
+        Gio.AppInfo.launch_default_for_uri("https://arctine.rootsource.cc/OS", None)
         
+    def open_bad_apple_muhehehe(*args):
+        Gio.AppInfo.launch_default_for_uri("https://youtu.be/FtutLA63Cp8", None)
+        
+
     def start_update(self, button):
         if self.check_only.get_active():
             mode = "check"

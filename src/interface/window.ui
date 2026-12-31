@@ -315,8 +315,16 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                   <object class="GtkBox">
                                     <property name="orientation">1</property>
                                     <child>
-                                      <object class="GtkImage" id="about_logo">
-                                        <property name="pixel-size">64</property>
+                                      <object class="GtkButton" id="bad_apple_button">
+                                        <style>
+                                          <class name="flat"/>
+                                        </style>
+                                        <signal name="clicked" handler="on_bad_apple_clicked"/>
+                                        <property name="child">
+                                          <object class="GtkImage" id="about_logo">
+                                            <property name="pixel-size">64</property>
+                                          </object>
+                                        </property>
                                       </object>
                                     </child>
                                     <child>
