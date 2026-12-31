@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Centrum
+Exec=centrum
+Icon=centrum
+Type=Application
+Categories=System;Settings;
+StartupWMClass=cc.rootsource.arctine.Centrum
