@@ -319,7 +319,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                                         <style>
                                           <class name="flat"/>
                                         </style>
-                                        <signal name="clicked" handler="on_bad_apple_clicked"/>
+                                        <signal name="clicked" handler="open_bad_apple_muhehehe"/>
                                         <property name="child">
                                           <object class="GtkImage" id="about_logo">
                                             <property name="pixel-size">64</property>
