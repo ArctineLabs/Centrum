@@ -21,20 +21,20 @@ depends=(
     'zenity'
 )
 
-package () {
+package() {
     # Python/Bash part
-    install -Dm755 "src/scripts/utensils.sh" "$pkgdir/usr/lib/centrum/python/scripts/utensils.sh"
-    install -Dm644 "src/interface/window.ui" "$pkgdir/usr/lib/centrum/python/interface/window.ui"
-    install -Dm644 "src/main.py" "$pkgdir/usr/lib/centrum/python/main.py"
+    install -Dm755 "$srcdir/../source/scripts/utensils.sh" "$pkgdir/usr/lib/centrum/python/scripts/utensils.sh"
+    install -Dm644 "$srcdir/../source/interface/window.ui" "$pkgdir/usr/lib/centrum/python/interface/window.ui"
+    install -Dm644 "$srcdir/../source/main.py" "$pkgdir/usr/lib/centrum/python/main.py"
 
     # Icon part
-    install -Dm644 "assets/icons/centrum.svg" "$pkgdir/usr/lib/centrum/assets/icons/centrum.svg"
-    install -Dm644 "assets/icons/centrum.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/centrum.svg"
+    install -Dm644 "$srcdir/../assets/icons/centrum.svg" "$pkgdir/usr/lib/centrum/assets/icons/centrum.svg"
+    install -Dm644 "$srcdir/../assets/icons/centrum.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/centrum.svg"
 
     # Launchers!
-    install -Dm755 "pkg/centrum" "$pkgdir/usr/bin/centrum"
-    install -Dm644 "pkg/cc.rootsource.arctine.Centrum.desktop" "$pkgdir/usr/share/applications/cc.rootsource.arctine.Centrum.desktop"
+    install -Dm755 "$srcdir/../packaging/centrum" "$pkgdir/usr/bin/centrum"
+    install -Dm644 "$srcdir/../packaging/cc.rootsource.arctine.Centrum.desktop" "$pkgdir/usr/share/applications/cc.rootsource.arctine.Centrum.desktop"
 
     # Licence (why didn't I spell the file with two Cs??)
-    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/centrum/LICENSE"
+    install -Dm644 "$srcdir/../LICENSE" "$pkgdir/usr/share/licenses/centrum/LICENSE"
 }
