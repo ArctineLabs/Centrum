@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 pkgname=centrum
 pkgver=0.59
-pkgrel=1
+pkgrel=2
 pkgdesc="System management app for ArctineOS"
 arch=('x86_64')
 url="https://github.com/ArctineLabs/Centrum"

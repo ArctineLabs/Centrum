@@ -3,5 +3,7 @@ Name=Centrum
 Exec=centrum
 Icon=centrum
 Type=Application
+Comment=System management (and update) app for ArctineOS
+Version=0.59
 Categories=System;Settings;
 StartupWMClass=cc.rootsource.arctine.Centrum
